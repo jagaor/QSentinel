@@ -134,6 +134,22 @@ def download_report(fmt: str):
     )
 
 
+# ── Screenshot save (used by docs capture script) ───────────────────────────
+
+@app.route("/api/save-png", methods=["POST"])
+def save_png():
+    import base64
+    data = request.get_json(force=True)
+    b64 = data.get("png", "")
+    filename = data.get("filename", "screenshot.png")
+    if "," in b64:
+        b64 = b64.split(",", 1)[1]
+    out_dir = Path(__file__).resolve().parent.parent.parent / "docs" / "screenshots"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / filename).write_bytes(base64.b64decode(b64))
+    return jsonify({"saved": str(out_dir / filename)})
+
+
 # ── Helpers ─────────────────────────────────────────────────────────────────
 
 def _sse(event: str, data: dict) -> str:
