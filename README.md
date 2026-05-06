@@ -2,6 +2,16 @@
 
 **Post-Quantum Cryptography Migration Analyzer**
 
+## Screenshots
+
+| Dashboard | Scan Results |
+|-----------|-------------|
+| ![Dashboard](docs/screenshots/01_dashboard.png) | ![Scan Results](docs/screenshots/02_scan_results.png) |
+
+| Finding Detail | Network Scanner |
+|---------------|----------------|
+| ![Finding Detail](docs/screenshots/03_finding_expanded.png) | ![Network Tab](docs/screenshots/04_network_tab.png) |
+
 QSentinel scans source code repositories and live network endpoints to detect cryptographic primitives that will be broken by a sufficiently large quantum computer (Shor's / Grover's attacks), and produces a migration report that maps each finding to the corresponding NIST-standardized post-quantum replacement.
 
 ## Why
